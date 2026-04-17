@@ -1,5 +1,8 @@
 import static org.junit.Assert.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 public class PracticeTest {
@@ -45,8 +48,48 @@ public class PracticeTest {
         assertEquals(0, actual);
     }
     
-
     // TODO: Make tests for each problem you solve
+
+    // Tests for longestWord
+    @Test
+    void testLongestWordIfItWorksProperly() {
+        List<String> words = new ArrayList<>();
+        words.add("hello"); words.add("World"); words.add("handshake");
+
+        String actual = Practice.longestWord(words, 'h');
+
+        assertEquals("handshake", actual);
+    }
+
+    @Test
+    void testLongestWordForEmptyArrayList() {
+        List<String> words = new ArrayList<>();
+
+        String actual = Practice.longestWord(words, 'h');
+
+        assertEquals("", actual);
+    }
+
+    @Test
+    void testLongestWordIfStringsInArrayListDoNotStartWithCharacter() {
+        List<String> words = new ArrayList<>();
+        words.add("man"); words.add("World"); words.add("shake");
+
+        String actual = Practice.longestWord(words, 'h');
+
+        assertEquals("", actual);
+    }
+
+    @Test
+    void testLongestWordIfLargestWordDoesNotStartWithCharacter() {
+        List<String> words = new ArrayList<>();
+        words.add("jockey"); words.add("john"); words.add("matikanefukukitaru");
+        words.add("jupiter"); words.add("jurisdiction"); words.add("man");
+
+        String actual = Practice.longestWord(words, 'j');
+
+        assertEquals("jurisdiction", actual);
+    }
     
 }
 

@@ -17,10 +17,11 @@ public class Practice {
         System.out.println();
 
         List<String> words = new ArrayList<>();
-        words.add("hello"); words.add("World"); words.add("handshake");
+        words.add("jockey"); words.add("john"); words.add("matikanefukukitaru");
+        words.add("jupiter"); words.add("jurisdiction"); words.add("man");
 
-        String actual2 = "handshake";
-        String longestWord = longestWord(words, "h");
+        String actual2 = "jurisdiction";
+        String longestWord = longestWord(words, 'j');
 
         System.out.println("I expected " + actual2 + ", and I got " + longestWord);
     }
@@ -55,13 +56,17 @@ public class Practice {
 
     // TODO: Implement the other methods from the README AND tests for each one
 
+    // For each method you are only required to implement it for one of the data
+    // structures. But use a different data structure for each method. For example,
+    // do maxDiff with an array, the next question with a Set, etc.
+
     /** 
      * Returns the longest word that starts with a specific character in an ArrayList.
      * @param list An ArrayList of Strings
-     * @param letter The letter that the returned String will start with
+     * @param letter The character that the returned String will start with
      * @return The longest word beginning with the character that's passed down
      */
-    public static String longestWord(List<String> list, String letter) {
+    public static String longestWord(List<String> list, Character letter) {
         if (list.size() == 0) {
             return "";
         }
@@ -71,7 +76,7 @@ public class Practice {
 
         for (String str : list) {
             str = str.toLowerCase();
-            if (str.startsWith(letter)) {
+            if (str.startsWith(Character.toString(letter))) {
                 words.add(str);
             }
         }
@@ -84,8 +89,4 @@ public class Practice {
 
         return longest;
     }
-
-    // For each method you are only required to implement it for one of the data
-    // structures. But use a different data structure for each method. For example,
-    // do maxDiff with an array, the next question with a Set, etc.
 }
