@@ -7,23 +7,37 @@ public class Practice {
     // Had to test with main because the JUnit tests don't run for some reason
     // I'll still make tests in the PracticeTest file
     public static void main(String[] args) {
+        // maxDiff
         int[] numbers = {8, -2, 9, -5};
 
-        int actual1 = 0;
+        int actual1 = 14;
         int maxDiff = maxDiff(numbers);
 
         System.out.println("I expected " + actual1 + ", and I got " + maxDiff);
 
         System.out.println();
 
-        List<String> words = new ArrayList<>();
-        words.add("jockey"); words.add("john"); words.add("matikanefukukitaru");
-        words.add("jupiter"); words.add("jurisdiction"); words.add("man");
+        // longestWord
+        List<String> words1 = new ArrayList<>();
+        words1.add("jockey"); words1.add("john"); words1.add("matikanefukukitaru");
+        words1.add("jupiter"); words1.add("jurisdiction"); words1.add("man");
 
         String actual2 = "jurisdiction";
-        String longestWord = longestWord(words, 'j');
+        String longestWord = longestWord(words1, 'j');
 
         System.out.println("I expected " + actual2 + ", and I got " + longestWord);
+
+        System.out.println();
+
+        // wordCount
+        Set<String> words2 = new HashSet<>();
+        words2.add("hamburger"); words2.add("pizza"); words2.add("tom"); words2.add("pi");
+        words2.add("     ");
+
+        int actual3 = 3;
+        int wordCount = wordCount(words2, 4, 3);
+
+        System.out.println("I expected " + actual3 + ", and I got " + wordCount);
     }
 
     /**
@@ -88,5 +102,33 @@ public class Practice {
         }
 
         return longest;
+    }
+
+    /** 
+     * Returns a count of how many words are longer than n characters and shorter than m characters.
+     * @param set A HashSet of Strings
+     * @param n The amount of characters that the word length is longer than
+     * @param m The amount of characters that the word is shorter than
+     * @return The amount of words that pass the criteria
+     */
+    public static int wordCount(Set<String> set, int n, int m) {
+        if (set.size() == 0) {
+            return 0;
+        }
+
+        int count = 0;
+
+        for (String str : set) {
+            if (str.trim() != "") {
+                if (str.length() > n) {
+                    count++;
+                }
+                if (str.length() < m) {
+                    count++;
+                }
+            }
+        }
+
+        return count;
     }
 }

@@ -1,7 +1,9 @@
 import static org.junit.Assert.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
@@ -90,7 +92,47 @@ public class PracticeTest {
 
         assertEquals("jurisdiction", actual);
     }
-    
+
+    // Tests for wordCount
+    @Test
+    void testWordCountIfItWorksProperly() {
+        Set<String> words = new HashSet<>();
+        words.add("hello"); words.add("world"); words.add("hey"); words.add("hi");
+
+        int actual = Practice.wordCount(words, 4, 3);
+
+        assertEquals(3, actual);
+    }
+
+    @Test
+    void testWordCountForEmptySet() {
+        Set<String> words = new HashSet<>();
+
+        int actual = Practice.wordCount(words, 4, 3);
+
+        assertEquals(0, actual);
+    }
+
+    @Test
+    void testWordCountForSameParameterValues() {
+        Set<String> words = new HashSet<>();
+        words.add("hello"); words.add("world"); words.add("hey"); words.add("hi"); words.add("same");
+
+        int actual = Practice.wordCount(words, 4, 4);
+
+        assertEquals(4, actual);
+    }
+
+    @Test
+    void testWordCountIfThereIsAStringContainsOnlySpaces() {
+        Set<String> words = new HashSet<>();
+        words.add("hamburger"); words.add("pizza"); 
+        words.add("tom"); words.add("pi"); words.add("     ");
+
+        int actual = Practice.wordCount(words, 4, 3);
+
+        assertEquals(3, actual);
+    }
 }
 
 
