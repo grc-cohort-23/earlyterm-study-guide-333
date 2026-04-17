@@ -2,8 +2,10 @@ import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
+import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
@@ -42,7 +44,7 @@ public class PracticeTest {
     }
 
     @Test
-    void testMaxDiffAllNumbersTheSameInTheArray() {
+    void testMaxDiffForLargestAndSmallestBeingTheSame() {
         int[] numbers = {6, 6, 6};
 
         int actual = Practice.maxDiff(numbers);
@@ -124,7 +126,7 @@ public class PracticeTest {
     }
 
     @Test
-    void testWordCountIfThereIsAStringContainsOnlySpaces() {
+    void testWordCountIfThereIsAStringThatContainsOnlySpaces() {
         Set<String> words = new HashSet<>();
         words.add("hamburger"); words.add("pizza"); 
         words.add("tom"); words.add("pi"); words.add("     ");
@@ -132,6 +134,47 @@ public class PracticeTest {
         int actual = Practice.wordCount(words, 4, 3);
 
         assertEquals(3, actual);
+    }
+
+    // Tests for oddEvenDifference
+    @Test
+    void testOddEvenDifferenceIfItWorksProperly() {
+        Map<String, Integer> map = new HashMap<>();
+        map.put("John", 19); map.put("Sanders", 18); map.put("Sam", 11);
+
+        int actual = Practice.oddEvenDifference(map);
+
+        assertEquals(1, actual);
+    }
+
+    @Test
+    void testOddEvenDifferenceForEmptyValuesOfAHashMap() {
+        Map<String, Integer> map = new HashMap<>();
+
+        int actual = Practice.oddEvenDifference(map);
+
+        assertEquals(0, actual);
+    }
+
+    @Test 
+    void testOddEvenDifferenceForNegativeDifference() {
+        Map<String, Integer> map = new HashMap<>();
+        map.put("John", 19); map.put("Sanders", 18); map.put("Sam", 11);
+        map.put("Sofia", 16); map.put("Nate", 16); map.put("Soma", 54);
+
+        int actual = Practice.oddEvenDifference(map);
+
+        assertEquals(-2, actual);
+    }
+
+    @Test
+    void testOddEvenDifferenceForNegativeIntegersRead() {
+        Map<String, Integer> map = new HashMap<>();
+        map.put("John", -2); map.put("Sanders", -65); map.put("Sam", -67);
+
+        int actual = Practice.oddEvenDifference(map);
+
+        assertEquals(1, actual);
     }
 }
 

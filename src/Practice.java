@@ -2,6 +2,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Practice {
     // Had to test with main because the JUnit tests don't run for some reason
@@ -38,6 +40,17 @@ public class Practice {
         int wordCount = wordCount(words2, 4, 3);
 
         System.out.println("I expected " + actual3 + ", and I got " + wordCount);
+
+        System.out.println();
+
+        // oddEvenDifference
+        Map<String, Integer> map1 = new HashMap<>();
+        map1.put("John", -2); map1.put("Sanders", -65); map1.put("Sam", -67);
+
+        int actual4 = 1;
+        int difference = oddEvenDifference(map1);
+
+        System.out.println("I expected " + actual4 + ", and I got " + difference);
     }
 
     /**
@@ -130,5 +143,30 @@ public class Practice {
         }
 
         return count;
+    }
+
+    /** 
+     * Returns the difference between the total of odd numbers and total amount
+     * even numbers in a values Collection of a HashMap
+     * @param map A HashMap tha holds Integers as its values
+     * @return The difference between the total odd and even numbers
+     */
+    public static int oddEvenDifference(Map<String, Integer> map) {
+        if (map.values().size() == 0) {
+            return 0;
+        }
+        
+        List<Integer> odds = new ArrayList<>();
+        List<Integer> evens = new ArrayList<>();
+
+        for (int num : map.values()) {
+            if (num % 2 != 0) {
+                odds.add(num);
+            } else {
+                evens.add(num);
+            }
+        }
+
+        return odds.size() - evens.size();
     }
 }
