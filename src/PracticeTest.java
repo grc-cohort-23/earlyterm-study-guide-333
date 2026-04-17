@@ -176,6 +176,59 @@ public class PracticeTest {
 
         assertEquals(1, actual);
     }
+
+    // Tests for secondLargestNumber
+    @Test
+    void testSecondLargestNumberForASimpleSetOfNumbers() {
+        Map<Integer, String> map = new HashMap<>();
+        map.put(1, "Saruky"); map.put(2, "Jamie Paige"); map.put(3, "Saster");
+
+        int actual = Practice.secondLargestNumber(map.keySet());
+
+        assertEquals(2, actual);
+    }
+
+    @Test
+    void testSecondLargestNumberForAnEmptyKeySet() {
+        Map<Integer, String> map = new HashMap<>();
+
+        int actual = Practice.secondLargestNumber(map.keySet());
+
+        assertEquals(0, actual);
+    }
+
+    @Test
+    void testSecondLargestForAKeySetWithOnlyNegatives() {
+        Map<Integer, String> map = new HashMap<>();
+        map.put(-1, "Saruky"); map.put(-5, "Jamie Paige");
+        map.put(-10, "Saster"); map.put(-4, "Alterclad");
+
+        int actual = Practice.secondLargestNumber(map.keySet());
+
+        assertEquals(-4, actual);
+    }
+
+    @Test
+    void testSecondLargestForAKeySetWithOnlyTwoNumbers() {
+        Map<Integer, String> map = new HashMap<>();
+        map.put(20, "Saruky"); map.put(10, "Jamie Paige");
+
+        int actual = Practice.secondLargestNumber(map.keySet());
+
+        assertEquals(10, actual);
+    }
+
+    @Test
+    void testSecondLargestForABigUnorderedKeySet() {
+        Map<Integer, String> map = new HashMap<>();
+        map.put(65, "Saruky"); map.put(12, "Jamie Paige");
+        map.put(59, "Saster"); map.put(76, "Alterclad");
+        map.put(99, "Flavor Foley");
+
+        int actual = Practice.secondLargestNumber(map.keySet());
+
+        assertEquals(76, actual);
+    }
 }
 
 

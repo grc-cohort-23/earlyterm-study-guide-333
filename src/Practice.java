@@ -7,7 +7,7 @@ import java.util.Map;
 
 public class Practice {
     // Had to test with main because the JUnit tests don't run for some reason
-    // I'll still make tests in the PracticeTest file
+    // I'll still make the test cases in the PracticeTest file
     public static void main(String[] args) {
         // maxDiff
         int[] numbers = {8, -2, 9, -5};
@@ -51,6 +51,19 @@ public class Practice {
         int difference = oddEvenDifference(map1);
 
         System.out.println("I expected " + actual4 + ", and I got " + difference);
+
+        System.out.println();
+
+        // secondLargest
+        Map<Integer, String> map2 = new HashMap<>();
+        map2.put(65, "Saruky"); map2.put(12, "Jamie Paige");
+        map2.put(59, "Saster"); map2.put(76, "Alterclad");
+        map2.put(99, "Flavor Foley");
+
+        int actual5 = 76;
+        int secondLargest = secondLargestNumber(map2.keySet());
+
+        System.out.println("I expected " + actual5 + ", and I got " + secondLargest);
     }
 
     /**
@@ -168,5 +181,40 @@ public class Practice {
         }
 
         return odds.size() - evens.size();
+    }
+
+    /** 
+     * Returns the second-largest number in a keySet of a HashMap
+     * @param keySet The Set that holds the int keys in a HashMap
+     * @return The second largest number in the Set
+     */
+    public static int secondLargestNumber(Set<Integer> keySet) {
+        if (keySet.size() == 0) {
+            return 0;
+        }
+
+        int largest = 0;
+        int secondLargest = 0;
+        int i = 0;
+
+        for (int num : keySet) {
+            // First two if statements are for
+            // if there's only negatives in the keySet
+            if (i == 0 && num < 0) {
+                largest = num;
+                secondLargest = num;
+                i++;
+            } else if (i == 1 && num < secondLargest) {
+                secondLargest = num;
+                i++;
+            } else if (num > largest) {
+                secondLargest = largest;
+                largest = num;
+            } else if (num > secondLargest) {
+                secondLargest = num;
+            }
+        }
+
+        return secondLargest;
     }
 }
