@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
-
 
 public class Practice {
     /**
@@ -10,17 +10,41 @@ public class Practice {
      */
     public static void main(String[] args) {
 
+        ///////////////////////////////////////////
+
         int[] numbers = {8, -2, 9, -5};
         int result = maxDiff(numbers);
         System.out.println("Result of maxDiff: " + result);
+
+        ///////////////////////////////////////////
 
         ArrayList<String> strings = new ArrayList<String>( Arrays.asList("Hello", "World", "Lorem", "Ipsum", "Hi"));
         int result2 = maxLength(strings, 'h');
         System.out.println("Result of maxLength: " + result2);
 
+        ///////////////////////////////////////////
+
         HashSet<String> set = new HashSet<String>(Arrays.asList("Hello", "World", "Lorem", "Ipsum", "Hi", "reallybigword"));
         int result3 = greaterAndShorterThan(set, 10, 2);
-        System.out.println("Result of maxLength: " + result3);
+        System.out.println("Result of greaterAndShorterThan: " + result3);
+
+        ///////////////////////////////////////////
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+        map.put(1,1);
+        map.put(3,4);
+        map.put(15,9);
+        map.put(12,11);
+        map.put(5,5);
+        int result4 = oddsVsEvensMapValues(map);
+        System.out.println("Result of oddsVsEvensMapValues: " + result4);
+
+        ///////////////////////////////////////////
+        
+        int result5 = secondLargestValueOfMapKeys(map);
+        System.out.println("Result of secondLargestValueOfMapKeys: " + result5);
+
+        ///////////////////////////////////////////
 
     }
 
@@ -80,6 +104,50 @@ public class Practice {
         }
         return count;
     }
+///////////////////////////////////////////////////////////////////////////////// /////////////////////////////////////////////////////////////////////////////////
+    /**
+     * Returns how many words are longer than n characters and shorter than m characters in: HASHSET
+     * 
+     * @param map a non-empty, non-null HashMap of int Keys and int Values
+     * @return the difference of the amount of odd numbers and even numbers
+     */
+    public static int oddsVsEvensMapValues(HashMap<Integer, Integer> map) {
+        int odds = 0;
+        int evens = 0;
+
+        for(int val : map.values()){
+            if (val%2 == 0) {
+                evens++;
+            }
+            else{
+                odds++;
+            }
+        }
+        return Math.abs(evens - odds);
+    }
+///////////////////////////////////////////////////////////////////////////////// /////////////////////////////////////////////////////////////////////////////////
+    /**
+     * Returns how many words are longer than n characters and shorter than m characters in: HASHSET
+     * 
+     * @param map a non-empty, non-null HashMap of int Keys and int Values
+     * @return the difference of the amount of odd numbers and even numbers
+     */
+    public static int secondLargestValueOfMapKeys(HashMap<Integer, Integer> map) {
+        int largest = Integer.MIN_VALUE;
+        int secondLargest = Integer.MIN_VALUE + 1;
+
+        //this will iterate the keys of the map and only adjust values when the largest is changed.
+        for(int val : map.keySet()){
+            int prevlargest = largest;
+            if (Math.max(largest, val) != prevlargest){
+                largest = val;
+                secondLargest = prevlargest;
+            }
+        }
+        return secondLargest;
+    }
+///////////////////////////////////////////////////////////////////////////////// /////////////////////////////////////////////////////////////////////////////////
+    
 }
 
 
