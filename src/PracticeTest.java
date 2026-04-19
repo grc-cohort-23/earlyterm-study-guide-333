@@ -8,6 +8,11 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
+//had to use: 
+//  mkdir -p out && javac -cp lib/junit-platform-console-standalone-1.12.0.jar src/*.java -d out && java -jar lib/junit-platform-console-standalone-1.12.0.jar --class-path out --scan-class-path
+
+//to make it work
+
 public class PracticeTest {
 
     // TODO: Make more tests for maxDiff
