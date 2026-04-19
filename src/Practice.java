@@ -75,7 +75,7 @@ public class Practice {
             if(theArray.size() < 2) return 0;
             Collections.sort(theArray);//O(n log n)
 
-            return theArray.get(1);
+            return theArray.get(theArray.size()-2);
         }
 
 }
