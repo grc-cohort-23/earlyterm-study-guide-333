@@ -14,7 +14,7 @@ public class Practice {
             if(largest < num){
                 largest = num;
             }
-            if(smallest<num){
+            else if(smallest>num){
                 smallest = num;
             }
         }
