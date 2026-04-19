@@ -27,7 +27,7 @@ public class Practice {
             String start = c+"";
 
             for(String x : theArray){
-                if(x.startsWith(start) && x.length()>r.length()){
+                if(x.toLowerCase().startsWith(start) && x.length()>r.length()){
                     r = x;
                 }
             }
