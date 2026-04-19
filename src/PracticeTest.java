@@ -64,15 +64,22 @@ public class PracticeTest {
             assertEquals(3, actual);
         }
 
-        // // Find the difference between the how many odd and even numbers there are in:
+        // Find the difference between the how many odd and even numbers there are in:
         // public static int diffOddEven(Map<Integer, String> theMap)
         @Test
         void testTheDiffrerenceBetweenOddsAndEvens(){
             //Arange
-
+            Map<Integer, String> theMap = new HashMap<>();
+            theMap.put(0, "Arbuz");
+            theMap.put(1, "H");
+            theMap.put(2, "Hello");
+            theMap.put(3, "Hello, how are you?");
+            theMap.put(4, "Select");
             //Act
+            int actual = Practice.diffOddEven(theMap);
 
             //Assert
+            assertEquals(1, actual);
         }
 
         // // Find the second-largest number in:
