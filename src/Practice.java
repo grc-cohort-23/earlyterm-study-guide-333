@@ -22,40 +22,36 @@ public class Practice {
     }
 
 //     Find the longest word that starts with a specific character letter in:
-        public static String longWordStartingWith(List<String> theArray, char c){
+        public static String longWordStartingWith(ArrayList<String> theArray, char c){ //O(n)
+            String r = "";
+            String start = c+"";
 
+            for(String x : theArray){
+                if(x.startsWith(start) && x.length()>r.length()){
+                    r = x;
+                }
+            }
+
+            return r;
         }
         // An ArrayList
 
         // Count how many words are longer than n characters and shorter than m characters in:
 
-        // An array
-        // An ArrayList
         // A HashSet
         // The values of a HashMap
         // The keys of a HashMap
 
         // Find the difference between the how many odd and even numbers there are in:
 
-        // An array
-        // An ArrayList
         // A HashSet
         // The values of a HashMap
         // The keys of a HashMap
 
         // Find the second-largest number in:
 
-        // An array
-        // An ArrayList
         // A HashSet
         // The values of a HashMap
         // The keys of a HashMap
 
-
-
-    // TODO: Implement the other methods from the README AND tests for each one
-
-    // For each method you are only required to implement it for one of the data
-    // structures. But use a different data structure for each method. For example,
-    // do maxDiff with an array, the next question with a Set, etc.
 }
