@@ -49,9 +49,10 @@ public class Practice {
         // The keys of a HashMap
 
         // Find the second-largest number in:
+        public static int secondLargest(ArrayList<Integer> theArray){//O(n log n)
+            Collections.sort(theArray);//O(n log n)
 
-        // A HashSet
-        // The values of a HashMap
-        // The keys of a HashMap
+            return theArray.get(1);
+        }
 
 }
