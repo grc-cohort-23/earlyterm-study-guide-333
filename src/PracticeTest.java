@@ -31,10 +31,16 @@ public class PracticeTest {
         @Test
         void testLongestWordStartingWithASpecificCheracter(){
             //Arange
-
+            HashSet<String> theSet = new HashSet<>();
+            theSet.add("Aluminium");
+            theSet.add("arbuz");
+            theSet.add("gopnic")
+            char c = 'a';
             //Act
+            String actual = Practice.longWordStartingWith(theSet, c);
 
             //Assert
+            assertEquals("Aluminium", actual);
         }
 
         // // Count how many words are longer than n characters and shorter than m characters in:
