@@ -87,10 +87,18 @@ public class PracticeTest {
         @Test
         void testSecondLargest(){
             //Arange
-
+            ArrayList<Integer> theList = new ArrayList<>();
+            theList.add(100);
+            theList.add(1);
+            theList.add(5);
+            theList.add(10);
+            theList.add(15);
+            theList.add(20);
             //Act
+            int actual = Practice.secondLargest(theList);
 
             //Assert
+            assertEquals(20, actual);
         }
 }
 
