@@ -22,7 +22,7 @@ public class Practice {
     }
 
 //     Find the longest word that starts with a specific character letter in:
-        public static String longWordStartingWith(ArrayList<String> theArray, char c){ //O(n)
+        public static String longWordStartingWith(HashSet<String> theArray, char c){ //O(n)
             String r = "";
             String start = c+"";
 
@@ -34,11 +34,11 @@ public class Practice {
 
             return r;
         }
-        // An ArrayList
+        // An HashSet
 
         // Count how many words are longer than n characters and shorter than m characters in:
 
-        // A HashSet
+        // A ArrayList
         // The values of a HashMap
         // The keys of a HashMap
 
