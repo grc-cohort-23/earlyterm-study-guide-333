@@ -2,6 +2,7 @@ import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 
@@ -34,7 +35,7 @@ public class PracticeTest {
             HashSet<String> theSet = new HashSet<>();
             theSet.add("Aluminium");
             theSet.add("arbuz");
-            theSet.add("gopnic")
+            theSet.add("gopnic");
             char c = 'a';
             //Act
             String actual = Practice.longWordStartingWith(theSet, c);
@@ -48,10 +49,19 @@ public class PracticeTest {
         @Test
         void testHowManyWordsAreLongerAndShorter(){
             //Arange
-
+            Map<Integer, String> theMap = new HashMap<>();
+            theMap.put(0, "Arbuz");
+            theMap.put(1, "H");
+            theMap.put(2, "Hello");
+            theMap.put(3, "Hello, how are you?");
+            theMap.put(4, "Select");
+            int n =2;
+            int m =8;
             //Act
+            int actual = Practice.SpecificWordLength(theMap, n, m);
 
             //Assert
+            assertEquals(3, actual);
         }
 
         // // Find the difference between the how many odd and even numbers there are in:
