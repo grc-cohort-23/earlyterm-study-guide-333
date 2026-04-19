@@ -7,7 +7,7 @@ public class Practice {
      * @param nums a non-empty, non-null array of numbers
      * @return the difference between the largest and smallest number
      */
-    public static int maxDiff(int[] nums) { //O(n)
+    public static int maxDiff(int[] nums) { //O(n) where n is the length of the array
         int largest = 0;
         int smallest = nums[0];
         for(int num : nums){
@@ -22,7 +22,7 @@ public class Practice {
     }
 
 //     Find the longest word that starts with a specific character letter in:
-        public static String longWordStartingWith(HashSet<String> theArray, char c){ //O(n)
+        public static String longWordStartingWith(HashSet<String> theArray, char c){ //O(n) where n is the length of the array
             String r = "";
             String start = c+"";
 
@@ -34,22 +34,45 @@ public class Practice {
 
             return r;
         }
-        // An HashSet
 
         // Count how many words are longer than n characters and shorter than m characters in:
-
-        // A ArrayList
-        // The values of a HashMap
-        // The keys of a HashMap
+        public static int SpecificWordLength(Map<Integer, String> theMap, int n, int m){//O(n) where n is the size of the keyset of the map
+            int r = 0;
+            for(Integer x : theMap.keySet()){
+                String y = theMap.get(x);
+                if(y.length() > n && y.length() < m){
+                    r++;
+                }
+            }
+            return r;
+        }
 
         // Find the difference between the how many odd and even numbers there are in:
+        
+        public static int diffOddEven(Map<Integer, String> theMap){// O(n) where n is the size of the KeySet of the map
+            int odd = 0;
+            int even = 0;
 
-        // A HashSet
-        // The values of a HashMap
-        // The keys of a HashMap
+            for(Integer x : theMap.keySet()){
+                if(x % 2 == 0) even++;
+                else odd++;
+            }
+
+            //UseLess
+            if(odd == even){
+                System.out.println("There are the same ammount of even and odds in the KeySet of the map");
+                return 0;
+            } else if(odd > even){
+                System.out.println("There are " + (odd - even) + " odd numbers in the KeySet of the map");
+                return odd - even;
+            } else{
+                System.out.println("There are " + (even - odd) + " even numbers in the KeySet of the map");
+                return even - odd;
+            }
+        }
 
         // Find the second-largest number in:
-        public static int secondLargest(ArrayList<Integer> theArray){//O(n log n)
+        public static int secondLargest(ArrayList<Integer> theArray){//O(n log n) where n is the length of the Array
             Collections.sort(theArray);//O(n log n)
 
             return theArray.get(1);
