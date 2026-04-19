@@ -28,16 +28,47 @@ public class PracticeTest {
 
 //     Find the longest word that starts with a specific character letter in:
         //public static String longWordStartingWith(HashSet<String> theArray, char c)
-        
+        @Test
+        void testLongestWordStartingWithASpecificCheracter(){
+            //Arange
+
+            //Act
+
+            //Assert
+        }
 
         // // Count how many words are longer than n characters and shorter than m characters in:
         // public static int SpecificWordLength(Map<Integer, String> theMap, int n, int m)
+        @Test
+        void testHowManyWordsAreLongerAndShorter(){
+            //Arange
+
+            //Act
+
+            //Assert
+        }
 
         // // Find the difference between the how many odd and even numbers there are in:
         // public static int diffOddEven(Map<Integer, String> theMap)
+        @Test
+        void testTheDiffrerenceBetweenOddsAndEvens(){
+            //Arange
+
+            //Act
+
+            //Assert
+        }
 
         // // Find the second-largest number in:
         // public static int secondLargest(ArrayList<Integer> theArray)
+        @Test
+        void testSecondLargest(){
+            //Arange
+
+            //Act
+
+            //Assert
+        }
 }
 
 
