@@ -1,5 +1,10 @@
 import static org.junit.Assert.*;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Map;
+
 import org.junit.jupiter.api.Test;
 
 public class PracticeTest {
@@ -20,7 +25,19 @@ public class PracticeTest {
     
 
     // TODO: Make tests for each problem you solve
-    
+
+//     Find the longest word that starts with a specific character letter in:
+        //public static String longWordStartingWith(HashSet<String> theArray, char c)
+        
+
+        // // Count how many words are longer than n characters and shorter than m characters in:
+        // public static int SpecificWordLength(Map<Integer, String> theMap, int n, int m)
+
+        // // Find the difference between the how many odd and even numbers there are in:
+        // public static int diffOddEven(Map<Integer, String> theMap)
+
+        // // Find the second-largest number in:
+        // public static int secondLargest(ArrayList<Integer> theArray)
 }
 
 

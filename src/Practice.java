@@ -31,7 +31,6 @@ public class Practice {
                     r = x;
                 }
             }
-
             return r;
         }
 
@@ -73,6 +72,7 @@ public class Practice {
 
         // Find the second-largest number in:
         public static int secondLargest(ArrayList<Integer> theArray){//O(n log n) where n is the length of the Array
+            if(theArray.size() < 2) return 0;
             Collections.sort(theArray);//O(n log n)
 
             return theArray.get(1);
