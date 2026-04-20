@@ -49,6 +49,13 @@ public class PracticeTest {
         int actual= Practice.wordCount(words, 4,3);
         assertEquals(actual,4);
     }
+
+    @Test
+    void testOddEvenCount(){
+        int[] nums={2,3,4,1,4,8};
+        int actual = Practice.oddEvenCount(nums);
+        assertEquals(actual,2);
+    }
 }
 
 

@@ -1,4 +1,6 @@
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 public class Practice {
@@ -39,6 +41,26 @@ public class Practice {
             }
         }
         return count;
+    }
+    public static int oddEvenCount(int[] nums){
+        Map<String, Integer> count= new HashMap<>();
+        count.put("odd", 0);
+        count.put("even", 0);
+
+        for(int num:nums){
+            if(num%2==0){
+                count.put("even", count.get("even")+1);
+            }
+            else{
+                count.put("odd", count.get("odd")+1);
+            }
+        }
+        if(count.get("odd")>count.get("even")){
+            return count.get("odd")-count.get("even");
+        }
+        else{
+            return count.get("even")-count.get("odd");
+        }
     }
     // For each method you are only required to implement it for one of the data
     // structures. But use a different data structure for each method. For example,
