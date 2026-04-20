@@ -31,7 +31,15 @@ public class Practice {
         }
         return longest;
     }
-
+    public static int wordCount(Set<String> words, int n, int m){
+        int count=0;
+        for (String word:words){
+            if(word.length()>n||word.length()<m){
+                count++;
+            }
+        }
+        return count;
+    }
     // For each method you are only required to implement it for one of the data
     // structures. But use a different data structure for each method. For example,
     // do maxDiff with an array, the next question with a Set, etc.

@@ -2,6 +2,9 @@ import static org.junit.Assert.*;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class PracticeTest {
 
     // TODO: Make more tests for maxDiff
@@ -33,6 +36,18 @@ public class PracticeTest {
 
         assertEquals(actual, "ActionScript");
 
+    }
+
+    @Test
+    void testWordCount(){
+        Set<String> words = new HashSet<>();
+        words.add("to");
+        words.add("Apple");
+        words.add("Java");
+        words.add("of");
+        words.add("Javascript");
+        int actual= Practice.wordCount(words, 4,3);
+        assertEquals(actual,4);
     }
 }
 
