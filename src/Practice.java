@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 
 public class Practice {
@@ -36,7 +37,7 @@ public class Practice {
         }
         return longest;
     }
-    // Count the number of words in a HashSet that have a length between n and m (exclusive)
+    // Count the number of words in a HashSet that have a length between n and m 
     public static int countWordsBetweenLengths(HashSet<String> words, int n, int m) {
         int count = 0;
         for (String word : words) {
@@ -46,5 +47,35 @@ public class Practice {
             }
         }
         return count;
+    }
+
+    // Find the difference between how many odd and even numbers are in the keys of a HashMap
+    public static int oddEvenDiff(HashMap<Integer, String> map) {
+        int odd = 0;
+        int even = 0;
+        // Loop through the keys of the HashMap and count how many are odd n even
+        for (int key : map.keySet()) {
+            if (key % 2 == 0) {
+                even++;
+            } else {
+                odd++;
+            }
+        }
+        return odd - even;
+    }
+    // Find the second-largest number in the values of a HashMap
+    public static int secondLargest(ArrayList<Integer> nums) {
+        // Loop through the list of numbers and find the second-largest number
+        int first = Integer.MIN_VALUE;
+        int second = Integer.MIN_VALUE;
+        for (int val : nums) {
+            if (val > first) {
+                second = first;
+                first = val;
+            } else if (val > second) {
+                second = val;
+            }
+        }
+        return second;
     }
 }
