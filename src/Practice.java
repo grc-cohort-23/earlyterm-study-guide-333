@@ -1,3 +1,5 @@
+import java.util.*;
+
 public class Practice {
     /**
      * Returns the difference between the largest and smallest integer in an array.
@@ -6,14 +8,79 @@ public class Practice {
      * @return the difference between the largest and smallest number
      */
     public static int maxDiff(int[] nums) {
-        // TODO: implement this
-        return -1;
+        int maximum = nums[0];
+        int minimum = nums[0];
+
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] > maximum) {
+                maximum = nums[i];
+            } else if (nums[i] < minimum) {
+                minimum = nums[i];
+            }
+        }
+
+        return maximum - minimum;
     }
 
+    public static String longestWord(ArrayList<String> list, char character) {
+        // look only for words that start with character in array
+        // count number of letters in word
+        // save longest
 
-    // TODO: Implement the other methods from the README AND tests for each one
+        String longest = "";
+        String letter = String.valueOf(character);
 
-    // For each method you are only required to implement it for one of the data
-    // structures. But use a different data structure for each method. For example,
-    // do maxDiff with an array, the next question with a Set, etc.
+        for (String word : list) {
+            if (word.startsWith(letter)) {
+                if (longest.length() < word.length()) {
+                    longest = word;
+                }
+            }
+        }
+
+        return longest;
+    }
+
+    public static int countWords(HashSet<String> set, int n, int m) {
+        int count = 0;
+
+        for (String word : set) {
+            if (word.length() > n && word.length() < m) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public static int oddEvenDifferent(HashMap<String, Integer> map) {
+        int odds = 0;
+        int evens = 0;
+
+        for (Integer value : map.values()) {
+            if (value % 2 == 0) {
+                evens++;
+            } else {
+                odds++;
+            }
+        }
+
+        return odds - evens;
+    }
+
+    public static int secondLargest(HashMap<Integer, String> map) {
+        int largest = Integer.MIN_VALUE;
+        int second = Integer.MIN_VALUE;
+
+        for (int value : map.keySet()) {
+            if (value > largest) {
+                second = largest;
+                largest = value;
+            } else if (value > second) {
+                second = value;
+            }
+        }
+
+        return second;
+    }
 }
