@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.HashSet;
+
 public class Practice {
     /**
      * Returns the difference between the largest and smallest integer in an array.
@@ -6,14 +9,42 @@ public class Practice {
      * @return the difference between the largest and smallest number
      */
     public static int maxDiff(int[] nums) {
-        // TODO: implement this
-        return -1;
+        int min = nums[0];
+        int max = nums[0];
+        // Loop through the array to find the min and max values
+        for (int num : nums) {
+            if (num < min) {
+                min = num;
+            }
+            if (num > max) {
+                max = num;
+            }
+        }
+        return max - min;
     }
 
-
-    // TODO: Implement the other methods from the README AND tests for each one
-
-    // For each method you are only required to implement it for one of the data
-    // structures. But use a different data structure for each method. For example,
-    // do maxDiff with an array, the next question with a Set, etc.
+    // Find the longest word that starts with a specific character letter in:
+    public static String longestWordString(ArrayList<String> words, char c) {
+        // Loop through the list of words and find the longest word that starts with the character c
+        String longest = "";
+        for (String word : words) {
+            if (!word.isEmpty() && word.charAt(0) == c) {
+                if (word.length() > longest.length()) {
+                    longest = word;
+                }
+            }
+        }
+        return longest;
+    }
+    // Count the number of words in a HashSet that have a length between n and m (exclusive)
+    public static int countWordsBetweenLengths(HashSet<String> words, int n, int m) {
+        int count = 0;
+        for (String word : words) {
+            // Check if the length of the word is greater than n and less than m
+            if (word.length() > n && word.length() < m) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
