@@ -2,7 +2,9 @@ import static org.junit.Assert.*;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class PracticeTest {
@@ -55,6 +57,13 @@ public class PracticeTest {
         int[] nums={2,3,4,1,4,8};
         int actual = Practice.oddEvenCount(nums);
         assertEquals(actual,2);
+    }
+
+    @Test
+    void testSecondLargestNum(){
+        List<Integer> nums= new ArrayList<>(List.of(1,2,4,6,3,8,7,1));
+        int actual = Practice.secondLargestNum(nums);
+        assertEquals(actual,7);
     }
 }
 

@@ -1,7 +1,4 @@
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class Practice {
     /**
@@ -61,6 +58,23 @@ public class Practice {
         else{
             return count.get("even")-count.get("odd");
         }
+    }
+
+    public static int secondLargestNum(List<Integer> arr){
+        int largest=arr.get(0);
+        int secLargest=arr.get(0);
+        for (int num:arr){
+            if(num>largest){
+                if(largest>secLargest){
+                    secLargest=largest;
+                }
+                largest=num;
+            }
+            else if(num>secLargest){
+                secLargest=num;
+            }
+        }
+        return secLargest;
     }
     // For each method you are only required to implement it for one of the data
     // structures. But use a different data structure for each method. For example,
