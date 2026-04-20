@@ -26,8 +26,14 @@ public class PracticeTest {
     }
     
 
-    // TODO: Make tests for each problem you solve
-    
+    @Test
+    void testspecificCharString(){
+        String sentance = "ActionScript is the best coding language of all time ";
+        String actual = Practice.specificCharString(sentance, 'A');
+
+        assertEquals(actual, "ActionScript");
+
+    }
 }
 
 

@@ -1,3 +1,6 @@
+import java.util.HashSet;
+import java.util.Set;
+
 public class Practice {
     /**
      * Returns the difference between the largest and smallest integer in an array.
@@ -18,7 +21,16 @@ public class Practice {
         }
         return largest-smallest;
     }
-    
+    public static String specificCharString(String sentence, char character){
+        String[] words = sentence.split(" ");
+        String longest="";
+        for (String word:words){
+            if(word.charAt(0)==character && word.length()>longest.length()){
+                longest=word;
+            }
+        }
+        return longest;
+    }
 
     // For each method you are only required to implement it for one of the data
     // structures. But use a different data structure for each method. For example,
