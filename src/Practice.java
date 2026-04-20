@@ -6,12 +6,19 @@ public class Practice {
      * @return the difference between the largest and smallest number
      */
     public static int maxDiff(int[] nums) {
-        // TODO: implement this
-        return -1;
+        int largest=0;
+        int smallest=nums[0];
+        for (int n:nums){
+            if(n>largest){
+                largest=n;
+            }
+            if(n<smallest){
+                smallest=n;
+            }
+        }
+        return largest-smallest;
     }
-
-
-    // TODO: Implement the other methods from the README AND tests for each one
+    
 
     // For each method you are only required to implement it for one of the data
     // structures. But use a different data structure for each method. For example,
