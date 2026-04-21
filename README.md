@@ -52,3 +52,8 @@ Find the second-largest number in:
 - Time Complexities Table
 - Reading Java Practice
 - CodeStepByStep Java Exercises
+
+
+
+<!-- javac -cp "lib/junit-platform-console-standalone-1.12.0.jar:src" src/*.java
+java -jar lib/junit-platform-console-standalone-1.12.0.jar --class-path src --scan-class-path -->
